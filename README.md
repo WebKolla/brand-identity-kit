@@ -327,12 +327,13 @@ Not yet; it's deliberately headless so you can put it behind any interface. A we
 - [x] Brand onboarding from PDF / DOCX / Markdown / images
 - [x] Posts, images, carousels and a research pipeline
 - [x] CLI and typed library API with any AI SDK provider
-- [ ] **MCP server**: use your brand kit from Claude, Cursor, ChatGPT and other agents
-- [ ] **Design tokens export**: CSS variables, Tailwind theme, Figma tokens
-- [ ] **Brand-fit checker**: score existing copy or images against the kit
-- [ ] **Onboard from a website URL**
-- [ ] More platforms (Threads, Bluesky, Pinterest) and formats (emails, ads)
-- [ ] Web playground
+- [ ] **MCP server**: use your brand kit from Claude, Cursor, ChatGPT and other agents ([#2](https://github.com/WebKolla/brand-identity-kit/issues/2))
+- [ ] **Design tokens export**: CSS variables, Tailwind theme, W3C tokens ([#3](https://github.com/WebKolla/brand-identity-kit/issues/3))
+- [ ] **Brand-fit checker**: score existing copy or images against the kit ([#4](https://github.com/WebKolla/brand-identity-kit/issues/4))
+- [ ] **Onboard from a website URL** ([#5](https://github.com/WebKolla/brand-identity-kit/issues/5))
+- [ ] More platforms: Threads and Bluesky ([#6](https://github.com/WebKolla/brand-identity-kit/issues/6)); more formats: emails and ads ([#9](https://github.com/WebKolla/brand-identity-kit/issues/9))
+- [ ] Run fully local with Ollama ([#7](https://github.com/WebKolla/brand-identity-kit/issues/7))
+- [ ] Web playground ([#8](https://github.com/WebKolla/brand-identity-kit/issues/8))
 - [ ] npm package release
 
 Want one of these? 👍 the [issue](https://github.com/WebKolla/brand-identity-kit/issues), or pick one up; look for [`good first issue`](https://github.com/WebKolla/brand-identity-kit/labels/good%20first%20issue).
