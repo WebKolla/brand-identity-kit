@@ -24,5 +24,9 @@ jobs:
       - run: npm run type-check
       - run: npm test
       - run: npm run build
-      - name: CLI smoke test
-        run: node dist/cli/index.js --help
+      - name: Install the packed tarball globally and run the CLI
+        run: |
+          npm pack
+          npm install -g ./brand-identity-kit-*.tgz
+          brand-kit --version
+          brand-kit --help
