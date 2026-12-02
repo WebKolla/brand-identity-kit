@@ -26,6 +26,7 @@ jobs:
       - run: npm run build
       - name: Install the packed tarball globally and run the CLI
         run: |
+          rm -rf dist   # prove `npm pack` builds on its own (prepack)
           npm pack
           npm install -g ./brand-identity-kit-*.tgz
           brand-kit --version
