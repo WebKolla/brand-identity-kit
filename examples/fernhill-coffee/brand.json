@@ -1,0 +1,26 @@
+{
+  "brand": {
+    "name": "Fernhill Coffee",
+    "description": "A small-batch roastery supplying independent cafes with traceable, seasonal coffee and hands-on barista training.",
+    "website": "fernhill.example"
+  },
+  "voice": {
+    "tone": "Warm, plain-spoken and quietly expert — like a head roaster talking to a regular.",
+    "sliders": { "formality": 0.3, "seriousness": 0.5, "technicality": 0.6 },
+    "pillars": ["Traceable sourcing", "Craft over hype", "Cafes are community"],
+    "wordsToUse": ["roast", "origin", "harvest", "dial in"],
+    "wordsToAvoid": ["synergy", "disrupt", "game-changer", "artisanal"],
+    "pillarMix": { "educational": 40, "behind_scenes": 30, "insights": 20, "promotional": 10 },
+    "examples": {
+      "posts": {
+        "good": ["This week's Colombian landed at 1,850 m. We roasted it lighter than usual — expect red apple and panela. Cafes: dial in at 1:2.2 and let it rest five days."],
+        "bad": ["🚀 Disrupting the coffee game with our AMAZING new artisanal blend!!! Don't miss out!!!"]
+      }
+    }
+  },
+  "audience": {
+    "description": "Owners and head baristas of independent cafes who care where their coffee comes from.",
+    "keyFeatures": ["Seasonal single origins", "Free barista training for wholesale partners", "Roasted to order every Monday"]
+  },
+  "social": { "instagram": "@fernhill.example" }
+}

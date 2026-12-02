@@ -1,0 +1,69 @@
+{
+  "name": "brand-identity-kit",
+  "version": "0.1.0",
+  "description": "Open-source engine that turns brand guidelines into a structured brand kit, then generates on-brand social posts, images and carousels with any AI SDK model.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "brand",
+    "brand-kit",
+    "brand-guidelines",
+    "marketing",
+    "social-media",
+    "content-generation",
+    "ai-sdk",
+    "llm",
+    "image-generation",
+    "carousel"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WebKolla/brand-identity-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/WebKolla/brand-identity-kit/issues"
+  },
+  "homepage": "https://github.com/WebKolla/brand-identity-kit#readme",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "brand-kit": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/copy-assets.mjs",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "fonts:update": "node scripts/update-google-fonts.mjs",
+    "prepublishOnly": "npm run type-check && npm test && npm run build"
+  },
+  "dependencies": {
+    "ai": "^7.0.187",
+    "commander": "^15.1.0",
+    "mammoth": "^1.13.0",
+    "pdf-parse": "^2.4.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "jszip": "^3.10.2",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
