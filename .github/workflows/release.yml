@@ -1,18 +1,28 @@
 name: Release
 
-# Attach a prebuilt, installable tarball to every published GitHub release so
-#   npm install -g https://github.com/WebKolla/brand-identity-kit/releases/latest/download/brand-identity-kit.tgz
-# works without building from source.
+# On every published GitHub release:
+#   1. package: build, test and smoke-test a tarball, then attach it to the release so
+#        npm install -g https://github.com/WebKolla/brand-identity-kit/releases/latest/download/brand-identity-kit.tgz
+#      works without building from source.
+#   2. publish: publish that same tarball to npm with provenance.
+#
+# npm publishing is off until the repository variable NPM_PUBLISH is "true"
+# (Settings → Secrets and variables → Actions → Variables). Before turning it on,
+# add this repo as a Trusted Publisher for `brand-identity-kit` on npmjs.com
+# (workflow file: release.yml). No NPM_TOKEN secret is needed.
+
 on:
   release:
     types: [published]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   package:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -36,3 +46,39 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "${{ github.event.release.tag_name }}" brand-identity-kit.tgz brand-identity-kit-*.tgz --clobber
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tarball
+          path: brand-identity-kit.tgz
+          if-no-files-found: error
+
+  publish:
+    needs: package
+    if: vars.NPM_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write   # OIDC for npm Trusted Publishing and provenance
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Use an npm with Trusted Publishing support (11.5.1+)
+        run: npm install -g npm@latest
+      - uses: actions/download-artifact@v8
+        with:
+          name: tarball
+      - name: Check the release tag matches the package version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(tar -xOzf brand-identity-kit.tgz package/package.json | node -p "JSON.parse(require('fs').readFileSync(0, 'utf8')).version")
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::Release tag $TAG does not match package version v$version"
+            exit 1
+          fi
+      - name: Publish to npm
+        env:
+          DIST_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}
+        run: npm publish ./brand-identity-kit.tgz --provenance --access public --tag "$DIST_TAG"
