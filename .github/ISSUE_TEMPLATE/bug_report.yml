@@ -1,0 +1,45 @@
+name: Bug report
+description: Something produced the wrong result or crashed
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! Please remove anything confidential about the brand, and never paste API keys.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you ran, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: The CLI command or the smallest code snippet that shows the problem.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Relevant output
+      description: Warnings, errors, or the relevant part of `onboarding-report.json` / `posts.json`.
+      render: shell
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [Onboarding (documents), Onboarding (images / visual DNA), Font matching, Posts, Images, Carousels, CLI, Library API, Other]
+    validations:
+      required: true
+  - type: input
+    id: models
+    attributes:
+      label: Models used
+      placeholder: "fast: anthropic/claude-haiku-5.5, image: openai/gpt-image-2"
+  - type: input
+    id: versions
+    attributes:
+      label: brand-identity-kit and Node versions
+      placeholder: "0.1.0, Node 22.12"

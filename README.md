@@ -1,16 +1,84 @@
-# Brand Identity Kit
+<div align="center">
 
-Turn a brand's guidelines into a structured **brand kit**, then generate on-brand social posts, images and carousels from it, using any model the [Vercel AI SDK](https://ai-sdk.dev) supports.
+<a href="https://github.com/WebKolla/brand-identity-kit"><img src="docs/banner.png" alt="Brand Identity Kit: turn brand guidelines into a structured brand kit, then generate on-brand posts, images and carousels" width="100%"></a>
 
+<h3>Brand guidelines in. On-brand posts, images and carousels out.</h3>
+
+<p>An open-source TypeScript engine that reads your brand book, learns your palette, fonts, voice and visual style,<br>
+and turns them into a <code>kit.json</code> that every generator follows. Library + CLI. Any <a href="https://ai-sdk.dev">Vercel AI SDK</a> model.</p>
+
+[![CI](https://github.com/WebKolla/brand-identity-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/WebKolla/brand-identity-kit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-C65D3B.svg)](LICENSE)
+[![Node 22+](https://img.shields.io/badge/node-%E2%89%A522.12-3B2A20.svg?logo=nodedotjs&logoColor=white)](package.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6.svg?logo=typescript&logoColor=white)](tsconfig.json)
+[![Vercel AI SDK](https://img.shields.io/badge/Vercel%20AI%20SDK-any%20model-000000.svg?logo=vercel&logoColor=white)](https://ai-sdk.dev)
+[![Tests: no API keys](https://img.shields.io/badge/tests-no%20API%20keys%20needed-7A8F6B.svg)](#contributing)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-D9A066.svg)](CONTRIBUTING.md)
+[![GitHub stars](https://img.shields.io/github/stars/WebKolla/brand-identity-kit?style=social)](https://github.com/WebKolla/brand-identity-kit/stargazers)
+
+[**Quick start**](#quick-start-cli) · [**Library**](#library) · [**The brand kit**](#the-brand-kit) · [**Models**](#models-and-providers) · [**Roadmap**](#roadmap) · [**FAQ**](#faq)
+
+</div>
+
+<br>
+
+<p align="center">
+  <img src="docs/demo.svg" alt="Animated terminal: brand-kit onboard builds a 92% complete brand kit from guidelines and images, then brand-kit posts writes on-brand LinkedIn and Instagram posts with images" width="100%">
+  <br><sub>Illustrative session using the fictional <a href="examples/fernhill-coffee">Fernhill Coffee</a> example. Copy and paths will differ on your run.</sub>
+</p>
+
+## Why Brand Identity Kit?
+
+Ask any model for "a LinkedIn post for our brand" and you get the same beige, emoji-heavy copy everyone else gets. The model has never read your brand book. Brand Identity Kit fixes that at the source:
+
+- 🎨 **Your brand becomes data, not a vibe.** Guidelines (PDF, DOCX, Markdown), brand photos and a few fields you fill in are distilled into one validated `kit.json`: palette, typography, voice sliders, content pillars, banned words, audience and a learned **visual DNA** (lighting, mood, lens, grading, composition).
+- ✍️ **Every generator reads the whole kit.** Posts, images and carousels all use the same source of truth, so the copy sounds like you and the images look like you.
+- ✅ **Checked, not just generated.** Every post is checked against platform character limits and your banned-word list. Auto-filled fields are flagged for review instead of silently overwriting what you set.
+- 🔌 **Any model, no lock-in.** Claude, GPT, Gemini, Llama or anything else the Vercel AI SDK supports. One `AI_GATEWAY_API_KEY` covers them all by default.
+- 🧱 **Headless by design.** No UI, accounts, billing or publishing. Drop it behind your own app, API, n8n flow or cron job. Results come back as plain JSON plus bytes, with token usage per stage so you can meter it.
+- 🧪 **Production-tested.** Extracted from a live marketing platform, with 76 tests that run against mock models. See [what was fixed on the way out](CHANGELOG.md).
+
+### Who is it for?
+
+| You are… | Use it to… |
+|---|---|
+| **A developer adding AI content to a product** | Give every customer a brand kit and generate on-brand assets from your backend with one function call. |
+| **An agency or freelancer** | Onboard a new client from their brand book in minutes, then batch out posts and carousels that already match. |
+| **A founder doing your own marketing** | Write once what your brand sounds like, then stop re-explaining it to a chatbot every time. |
+
+## How it works
+
+```mermaid
+flowchart LR
+    subgraph IN[" Your sources "]
+      B[brand.json]
+      G[Guidelines<br/>PDF · DOCX · MD]
+      I[Brand images]
+    end
+    subgraph ON[" brand-kit onboard "]
+      X[Extract colours, fonts,<br/>voice, audience]
+      V[Synthesise<br/>visual DNA]
+      F[Match fonts<br/>~1,960 Google Fonts]
+    end
+    K[(kit.json)]
+    subgraph OUT[" Generate "]
+      P[Posts<br/>LinkedIn · Instagram · X<br/>Facebook · TikTok]
+      IM[On-brand images]
+      C[Carousels<br/>+ rendered slides]
+      S[Your own prompts<br/>brandInstructions]
+    end
+    B --> X
+    G --> X
+    I --> V
+    X --> F
+    X --> K
+    V --> K
+    F --> K
+    K --> P
+    K --> IM
+    K --> C
+    K --> S
 ```
- brand.json  ─┐
- guidelines   ├─▶  onboard  ─▶  kit.json  ─┬─▶  posts (+ images)
- brand images ┘   (extract,                ├─▶  images
-                   analyse,                ├─▶  carousels (+ rendered slides)
-                   assemble)               └─▶  your own prompts (brandInstructions)
-```
-
-This is a headless engine: a TypeScript library plus a CLI. It has no UI, accounts, billing or social publishing, so you can put it behind whatever app, API or workflow you already have.
 
 ## What it does
 
@@ -30,12 +98,16 @@ This is a headless engine: a TypeScript library plus a CLI. It has no UI, accoun
 
 ## Quick start (CLI)
 
-Requires Node 22+.
+Requires Node 22.12+ and one API key.
 
-> Not on npm yet? Install from source: `git clone https://github.com/WebKolla/brand-identity-kit && cd brand-identity-kit && npm install && npm run build && npm link`
+> [!NOTE]
+> The npm package is on its way. Until then, install from source:
+> ```bash
+> git clone https://github.com/WebKolla/brand-identity-kit.git && cd brand-identity-kit
+> npm install && npm run build && npm link
+> ```
 
 ```bash
-npm install -g brand-identity-kit
 export AI_GATEWAY_API_KEY=...            # or see "Models and providers"
 
 brand-kit init "Fernhill Coffee"         # creates brands/fernhill-coffee/
@@ -52,6 +124,9 @@ brand-kit carousel brands/fernhill-coffee --brief "How to dial in a light roast"
 ```
 
 Outputs go to `brands/<brand>/assets/<timestamp>-<kind>/` as JSON plus image files. A complete fictional example lives in [`examples/fernhill-coffee`](examples/fernhill-coffee).
+
+> [!TIP]
+> Want to see the brand system prompt your posts are written with? Run `brand-kit show <dir> --prompt`. You can paste it into any chat model too.
 
 Useful flags:
 - `posts --enhance` rewrites your brief first.
@@ -170,14 +245,65 @@ Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
 - Text rendered inside generated images can still contain mistakes. Review slides before publishing.
 - Copy checks (character limits, banned words) flag problems but don't rewrite.
 
+## Roadmap
+
+These are ideas, not promises. 👍 the matching issue, or open one, to vote.
+
+- [ ] Publish to npm (`npm install brand-identity-kit`)
+- [ ] MCP server, so Claude, Cursor and other agents can read your brand kit and generate on-brand assets directly
+- [ ] More platforms: Threads, Bluesky, Pinterest, YouTube community posts
+- [ ] Short-form video scripts and storyboards from the same kit
+- [ ] Brand kit diffing: show what changed when guidelines are updated
+- [ ] A hosted playground to try the Fernhill Coffee example in the browser
+
+## FAQ
+
+**Is this a replacement for Canva or a design tool?** No. It's the brand brain that sits *behind* your tools. It produces copy, images and slides that follow your brand, and you decide where they go.
+
+**Which model should I use?** The defaults work well: a fast model for extraction and a quality model for copy. For carousels with text inside the image, pick an image model that renders typography well, and review the slides.
+
+**Does my brand data leave my machine?** Only to the model providers you configure. The library never fetches URLs on its own and has no telemetry.
+
+**Can I use it in a commercial product?** Yes. It's MIT licensed. Keep the license notice.
+
+**Can it post to social networks for me?** Not on purpose. Publishing, scheduling and approval are left to you, so it fits whatever stack you already have.
+
 ## Origin
 
 Brand Identity Kit was extracted from a production marketing platform. [CHANGELOG.md](CHANGELOG.md) lists the defects that were fixed along the way.
 
 ## Contributing
 
-Issues and PRs are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). `npm test` runs entirely against mock models, with no API keys needed.
+Issues and PRs are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md). `npm test` runs entirely against mock models, with no API keys needed.
+
+Good first contributions:
+
+- A new platform preset in [`src/prompts/platforms.ts`](src/prompts/platforms.ts) (Threads, Bluesky or Pinterest)
+- Another `SearchProvider` beside Brave in [`src/providers/`](src/providers)
+- A second example brand in [`examples/`](examples), ideally a very different voice from Fernhill Coffee
+- More hook formulas in [`src/prompts/hooks.ts`](src/prompts/hooks.ts)
+
+### Contributors
+
+<a href="https://github.com/WebKolla/brand-identity-kit/graphs/contributors"><img src="https://contrib.rocks/image?repo=WebKolla/brand-identity-kit" alt="Contributors"></a>
+
+## Star history
+
+If Brand Identity Kit saves you from one more "make it pop" conversation, a ⭐ helps other people find it.
+
+<a href="https://star-history.com/#WebKolla/brand-identity-kit&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=WebKolla/brand-identity-kit&type=Date&theme=dark">
+    <img alt="Star history chart" src="https://api.star-history.com/svg?repos=WebKolla/brand-identity-kit&type=Date" width="600">
+  </picture>
+</a>
+
+## Credits
+
+Created by **[Chin Perera](https://github.com/WebKolla)**. Built on the [Vercel AI SDK](https://ai-sdk.dev), [Zod](https://zod.dev), [Commander](https://github.com/tj/commander.js), [mammoth](https://github.com/mwilliamson/mammoth.js), [pdf-parse](https://www.npmjs.com/package/pdf-parse) and the [Google Fonts](https://fonts.google.com) catalogue. If you use it in research or writing, see [CITATION.cff](CITATION.cff).
+
+Brand Identity Kit is an independent open-source project and isn't affiliated with or endorsed by Vercel, Google, Anthropic, OpenAI or any social network. Product names are trademarks of their respective owners.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © Chin Perera and Brand Identity Kit contributors

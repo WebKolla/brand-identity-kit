@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Open-source engine that turns brand guidelines into a structured brand kit, then generates on-brand social posts, images and carousels with any AI SDK model.",
   "license": "MIT",
+  "author": "Chin Perera (https://github.com/WebKolla)",
   "type": "module",
   "keywords": [
     "brand",
@@ -14,7 +15,15 @@
     "ai-sdk",
     "llm",
     "image-generation",
-    "carousel"
+    "carousel",
+    "vercel-ai-sdk",
+    "claude",
+    "openai",
+    "linkedin",
+    "instagram",
+    "brand-voice",
+    "visual-identity",
+    "typescript"
   ],
   "repository": {
     "type": "git",

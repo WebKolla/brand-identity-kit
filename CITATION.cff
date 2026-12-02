@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Brand Identity Kit, please cite it as below."
+title: "Brand Identity Kit"
+abstract: "Open-source TypeScript engine that turns brand guidelines into a structured brand kit, then generates on-brand social posts, images and carousels with any Vercel AI SDK model."
+type: software
+authors:
+  - given-names: Chin
+    family-names: Perera
+    alias: WebKolla
+repository-code: "https://github.com/WebKolla/brand-identity-kit"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-02
+keywords:
+  - brand-kit
+  - brand-guidelines
+  - content-generation
+  - social-media
+  - ai-sdk
+  - image-generation

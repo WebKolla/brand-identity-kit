@@ -1,0 +1,28 @@
+name: Release
+
+# Publishes to npm when you publish a GitHub release (tag it v0.1.0, v0.2.0, ...).
+# One-time setup: on npmjs.com, add this repository as a Trusted Publisher for the
+# `brand-identity-kit` package (workflow file: release.yml). No NPM_TOKEN secret is needed.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci
+      - name: Check the tag matches package.json
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm publish --provenance --access public
