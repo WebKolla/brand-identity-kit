@@ -262,7 +262,7 @@ These are ideas, not promises. 👍 the matching issue, or open one, to vote.
 
 **Which model should I use?** The defaults work well: a fast model for extraction and a quality model for copy. For carousels with text inside the image, pick an image model that renders typography well, and review the slides.
 
-**Does my brand data leave my machine?** Only to the model providers you configure. The library never fetches URLs on its own and has no telemetry.
+**Does my brand data leave my machine?** Only to the services you configure. Brand guidelines, briefs and kit data go to your model providers. If you turn on research (`posts --research`, or a `search` provider in code), the model writes search queries from your brand and brief, and those queries go to the search provider (Brave Search by default). Leave research off and no search requests are made. The library makes no other network calls and has no telemetry.
 
 **Can I use it in a commercial product?** Yes. It's MIT licensed. Keep the license notice.
 
