@@ -27,6 +27,11 @@
   <a href="#-contributing">Contributing</a>
 </p>
 
+<p align="center">
+  <img src="docs/demo.svg" alt="Animated terminal: brand-kit onboard builds a 92% complete brand kit from guidelines and images, then brand-kit posts writes on-brand LinkedIn and Instagram posts with images" width="100%">
+  <br><sub>Illustrative session using the fictional <a href="examples/fernhill-coffee">Fernhill Coffee</a> example. Copy and paths will differ on your run.</sub>
+</p>
+
 ---
 
 ## ✨ Why Brand Identity Kit
@@ -285,7 +290,7 @@ From the CLI: `--fast-model`, `--quality-model`, `--vision-model` and `--image-m
 ## 🛡️ Security and privacy
 
 - Guideline documents and search results are treated as **untrusted data**. They're wrapped and labelled in prompts, and models are told to ignore instructions inside them. That reduces prompt injection but can't eliminate it, so don't feed in documents you wouldn't want a model to read.
-- The library never fetches URLs itself. Brand data goes only to the model providers you configure.
+- Brand data goes only to the services you configure. Guidelines, briefs and kit data go to your model providers. If you turn on research (`posts --research`, or a `search` provider in code), the model writes search queries from your brand and brief, and those queries go to the search provider (Brave Search by default). With research off, no search requests are made. The library makes no other network calls and has no telemetry.
 - Found a vulnerability? Report it privately; see [SECURITY.md](SECURITY.md).
 
 <details>
@@ -356,6 +361,12 @@ PRs are very welcome: new platforms, providers, asset types, docs and examples a
     <img alt="Star history chart" src="https://api.star-history.com/svg?repos=WebKolla/brand-identity-kit&type=Date" width="600">
   </picture>
 </a>
+
+## 🙏 Credits
+
+Created by **[Chin Perera](https://github.com/WebKolla)**. Built on the [Vercel AI SDK](https://ai-sdk.dev), [Zod](https://zod.dev), [Commander](https://github.com/tj/commander.js), [mammoth](https://github.com/mwilliamson/mammoth.js), [pdf-parse](https://www.npmjs.com/package/pdf-parse) and the [Google Fonts](https://fonts.google.com) catalogue. If you use it in research or writing, see [CITATION.cff](CITATION.cff).
+
+Brand Identity Kit is an independent open-source project and isn't affiliated with or endorsed by Vercel, Google, Anthropic, OpenAI or any social network. Product names are trademarks of their respective owners.
 
 ## 📄 License
 
