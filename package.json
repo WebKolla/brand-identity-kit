@@ -46,7 +46,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "brand-kit": "./dist/cli/index.js"
+    "brand-kit": "dist/cli/index.js"
   },
   "files": [
     "dist",
