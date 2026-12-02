@@ -47,6 +47,7 @@
   "sideEffects": false,
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.build.json && node scripts/copy-assets.mjs",
+    "prepack": "npm run build",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
