@@ -295,7 +295,7 @@ export type BrandKit = z.infer<typeof brandKitSchema>;
 // Platforms
 // ---------------------------------------------------------------------------
 
-export const PLATFORMS = ["linkedin", "instagram", "x", "facebook", "tiktok"] as const;
+export const PLATFORMS = ["linkedin", "instagram", "x", "facebook", "tiktok", "threads", "bluesky"] as const;
 export type Platform = (typeof PLATFORMS)[number];
 
 const PLATFORM_ALIASES: Record<string, Platform> = {
@@ -309,6 +309,11 @@ const PLATFORM_ALIASES: Record<string, Platform> = {
   facebook: "facebook",
   fb: "facebook",
   tiktok: "tiktok",
+  threads: "threads",
+  "threads.net": "threads",
+  bluesky: "bluesky",
+  bsky: "bluesky",
+  "bsky.app": "bluesky",
 };
 
 /** Normalise user input such as "Twitter" or "xcom" to a supported platform. */

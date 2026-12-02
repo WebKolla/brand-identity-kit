@@ -110,6 +110,13 @@ describe("post prompt", () => {
     expect(prompt).toContain("280 characters maximum");
   });
 
+  it("supports threads and bluesky platform rules and character limits", () => {
+    const prompt = buildPostPrompt(kit(), { brief: "Launch", platforms: ["threads", "bluesky"], postsPerPlatform: 1 });
+    expect(prompt).toContain("Exactly 2 posts: 1 for threads, 1 for bluesky.");
+    expect(prompt).toContain("500 characters maximum");
+    expect(prompt).toContain("300 graphemes/characters maximum");
+  });
+
   it("applies the pillar mix across the whole batch", () => {
     const k = kit({}, { ...PROFILE, voice: { ...PROFILE.voice, pillarMix: { educational: 50, promotional: 50 } } });
     const prompt = buildPostPrompt(k, { brief: "x", platforms: ["linkedin", "instagram"], postsPerPlatform: 1 });
