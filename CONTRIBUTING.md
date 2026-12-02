@@ -36,6 +36,7 @@ npm run fonts:update
 
 ## Releasing (maintainers)
 
-1. Update `CHANGELOG.md` and bump `version` in `package.json`.
-2. `npm publish` (runs type-check, tests and build first).
-3. Tag the release: `git tag vX.Y.Z && git push --tags`.
+1. Update `CHANGELOG.md` and bump `version` in `package.json` (via PR — `main` is protected).
+2. Publish a GitHub release: `gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <notes>`.
+   The **Release** workflow tests, packs and attaches `brand-identity-kit.tgz` (the "latest" install URL) and the versioned tarball.
+3. Optional: `npm publish` once the package is on the npm registry.

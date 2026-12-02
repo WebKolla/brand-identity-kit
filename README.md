@@ -46,7 +46,7 @@ Brand Identity Kit gives the job a proper pipeline instead:
 Requires Node 22.12+ and one API key. The [Vercel AI Gateway](https://vercel.com/ai-gateway) is the default and covers every model; [other providers](#-models-and-providers) work too.
 
 ```bash
-npm install -g github:WebKolla/brand-identity-kit
+npm install -g https://github.com/WebKolla/brand-identity-kit/releases/latest/download/brand-identity-kit.tgz
 export AI_GATEWAY_API_KEY=your-key
 
 brand-kit init "Acme Coffee"                 # creates brands/acme-coffee/brand.json + sources/
@@ -129,8 +129,10 @@ brand-kit posts brands/acme -b "Cold brew trends" \
 ## 📦 Use it as a library
 
 ```bash
-npm install github:WebKolla/brand-identity-kit
+npm install https://github.com/WebKolla/brand-identity-kit/releases/latest/download/brand-identity-kit.tgz
 ```
+
+<sub>Every <a href="https://github.com/WebKolla/brand-identity-kit/releases">GitHub release</a> ships a prebuilt package; pin a version by swapping <code>latest/download</code> for <code>download/v0.1.0</code>. An npm registry package is on the roadmap.</sub>
 
 ```ts
 import { loadDocument, loadImage, onboardBrand, runContentPipeline, writeCarousel, renderCarousel } from "brand-identity-kit";
