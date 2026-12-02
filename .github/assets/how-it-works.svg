@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="500" viewBox="0 0 1280 500" role="img" aria-labelledby="t d">
+  <title id="t">How Brand Identity Kit works</title>
+  <desc id="d">Inputs (brand.json, PDF, DOCX, Markdown and images) go through onboarding (extract documents, analyse images, match fonts, synthesise visual DNA) to produce kit.json, which the generators use to create posts, images, carousels and prompts for your own model calls.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D0E12"/>
+      <stop offset="1" stop-color="#15131B"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E1F27"/>
+      <stop offset="1" stop-color="#17181F"/>
+    </linearGradient>
+    <linearGradient id="hot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FF6A3D"/>
+      <stop offset="1" stop-color="#FFB020"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#FFB020"/>
+    </marker>
+    <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.2" fill="#FFFFFF" fill-opacity="0.045"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="500" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="500" rx="24" fill="url(#dots)"/>
+
+  <g font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <!-- column labels -->
+    <g font-size="12" font-weight="700" fill="#8C8E9B" letter-spacing="1.6">
+      <text x="60" y="62">1 · YOUR BRAND</text>
+      <text x="318" y="62">2 · ONBOARD</text>
+      <text x="636" y="62">3 · BRAND KIT</text>
+      <text x="930" y="62">4 · GENERATE</text>
+    </g>
+
+    <!-- inputs -->
+    <g font-family="'JetBrains Mono', SFMono-Regular, Menlo, monospace" font-size="14" fill="#E9E6DF">
+      <g transform="translate(60 92)">
+        <rect width="200" height="44" rx="12" fill="url(#card)" stroke="#FF6A3D" stroke-opacity="0.55"/>
+        <text x="18" y="28">brand.json</text><text x="182" y="28" text-anchor="end" font-family="Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#FFB59E">you write</text>
+      </g>
+      <g transform="translate(60 148)">
+        <rect width="200" height="44" rx="12" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.1"/>
+        <text x="18" y="28">guidelines.pdf</text>
+      </g>
+      <g transform="translate(60 204)">
+        <rect width="200" height="44" rx="12" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.1"/>
+        <text x="18" y="28">tone-of-voice.docx</text>
+      </g>
+      <g transform="translate(60 260)">
+        <rect width="200" height="44" rx="12" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.1"/>
+        <text x="18" y="28">website-copy.md</text>
+      </g>
+      <g transform="translate(60 316)">
+        <rect width="200" height="96" rx="12" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.1"/>
+        <rect x="14" y="14" width="52" height="52" rx="8" fill="#FF6A3D"/>
+        <rect x="74" y="14" width="52" height="52" rx="8" fill="#2BD9A0"/>
+        <rect x="134" y="14" width="52" height="52" rx="8" fill="#4C8DFF"/>
+        <text x="18" y="86" font-size="12" fill="#A6A8B5">brand images</text>
+      </g>
+    </g>
+
+    <!-- arrow 1 -->
+    <path d="M272 252 L304 252" stroke="#FFB020" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <!-- onboard -->
+    <g transform="translate(318 92)">
+      <rect width="272" height="320" rx="18" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.1"/>
+      <g font-size="15" fill="#E9E6DF">
+        <g transform="translate(20 24)">
+          <rect width="232" height="56" rx="12" fill="#FFFFFF" fill-opacity="0.04"/>
+          <circle cx="24" cy="28" r="12" fill="#FF6A3D" fill-opacity="0.2"/><text x="24" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#FFB59E">1</text>
+          <text x="48" y="25" font-weight="700">Extract documents</text>
+          <text x="48" y="43" font-size="12" fill="#8C8E9B">colours, fonts, taglines, values</text>
+        </g>
+        <g transform="translate(20 92)">
+          <rect width="232" height="56" rx="12" fill="#FFFFFF" fill-opacity="0.04"/>
+          <circle cx="24" cy="28" r="12" fill="#FFB020" fill-opacity="0.2"/><text x="24" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#FFD27A">2</text>
+          <text x="48" y="25" font-weight="700">Analyse images</text>
+          <text x="48" y="43" font-size="12" fill="#8C8E9B">light, mood, lens, composition</text>
+        </g>
+        <g transform="translate(20 160)">
+          <rect width="232" height="56" rx="12" fill="#FFFFFF" fill-opacity="0.04"/>
+          <circle cx="24" cy="28" r="12" fill="#2BD9A0" fill-opacity="0.2"/><text x="24" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#8FEBCB">3</text>
+          <text x="48" y="25" font-weight="700">Match fonts</text>
+          <text x="48" y="43" font-size="12" fill="#8C8E9B">1,960 Google Fonts families</text>
+        </g>
+        <g transform="translate(20 228)">
+          <rect width="232" height="56" rx="12" fill="#FFFFFF" fill-opacity="0.04"/>
+          <circle cx="24" cy="28" r="12" fill="#4C8DFF" fill-opacity="0.2"/><text x="24" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#A9C6FF">4</text>
+          <text x="48" y="25" font-weight="700">Synthesise visual DNA</text>
+          <text x="48" y="43" font-size="12" fill="#8C8E9B">one art direction for every image</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- arrow 2 -->
+    <path d="M602 252 L622 252" stroke="#FFB020" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <!-- kit -->
+    <g transform="translate(636 92)">
+      <rect width="262" height="320" rx="18" fill="url(#card)" stroke="url(#hot)" stroke-width="1.5"/>
+      <text x="131" y="34" text-anchor="middle" font-family="'JetBrains Mono', SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" fill="#F4F1EA">kit.json</text>
+      <line x1="0" y1="52" x2="262" y2="52" stroke="#FFFFFF" stroke-opacity="0.07"/>
+      <g font-family="'JetBrains Mono', SFMono-Regular, Menlo, monospace" font-size="13">
+        <text x="22" y="84" fill="#FFB59E">brand</text><text x="240" y="84" text-anchor="end" fill="#8C8E9B">who you are</text>
+        <text x="22" y="114" fill="#FFD27A">voice</text><text x="240" y="114" text-anchor="end" fill="#8C8E9B">tone, pillars, words</text>
+        <text x="22" y="144" fill="#8FEBCB">audience</text><text x="240" y="144" text-anchor="end" fill="#8C8E9B">who it's for</text>
+        <text x="22" y="174" fill="#A9C6FF">visual</text><text x="240" y="174" text-anchor="end" fill="#8C8E9B">palette, type, DNA</text>
+        <text x="22" y="204" fill="#E9E6DF">knowledge</text><text x="240" y="204" text-anchor="end" fill="#8C8E9B">from your docs</text>
+        <text x="22" y="234" fill="#E9E6DF">meta</text><text x="240" y="234" text-anchor="end" fill="#8C8E9B">score, to-review</text>
+      </g>
+      <g transform="translate(22 258)">
+        <circle cx="10" cy="10" r="10" fill="none" stroke="#2BD9A0" stroke-width="3"/>
+        <path d="M5 10 L9 14 L15 6" stroke="#2BD9A0" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="30" y="15" font-size="13" fill="#A6A8B5">Plain JSON — store it anywhere</text>
+      </g>
+      <text x="22" y="304" font-size="12" fill="#6F7180">Validated by a Zod schema</text>
+    </g>
+
+    <!-- arrow 3 -->
+    <path d="M910 252 L922 252" stroke="#FFB020" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+    <!-- generate -->
+    <g transform="translate(930 92)" font-size="15">
+      <g>
+        <rect width="290" height="68" rx="14" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.1"/>
+        <rect x="16" y="16" width="36" height="36" rx="10" fill="#FF6A3D" fill-opacity="0.18"/>
+        <rect x="25" y="26" width="18" height="3" rx="1.5" fill="#FFB59E"/><rect x="25" y="33" width="14" height="3" rx="1.5" fill="#FFB59E"/><rect x="25" y="40" width="10" height="3" rx="1.5" fill="#FFB59E"/>
+        <text x="66" y="31" font-weight="700" fill="#E9E6DF">Posts</text>
+        <text x="66" y="50" font-size="12" fill="#8C8E9B">LinkedIn · Instagram · X · FB · TikTok</text>
+      </g>
+      <g transform="translate(0 84)">
+        <rect width="290" height="68" rx="14" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.1"/>
+        <rect x="16" y="16" width="36" height="36" rx="10" fill="#FFB020" fill-opacity="0.18"/>
+        <circle cx="40" cy="28" r="4" fill="#FFD27A"/><path d="M22 46 L32 34 L38 40 L42 36 L48 46 Z" fill="#FFD27A"/>
+        <text x="66" y="31" font-weight="700" fill="#E9E6DF">Images</text>
+        <text x="66" y="50" font-size="12" fill="#8C8E9B">your visual DNA + palette</text>
+      </g>
+      <g transform="translate(0 168)">
+        <rect width="290" height="68" rx="14" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.1"/>
+        <rect x="16" y="16" width="36" height="36" rx="10" fill="#2BD9A0" fill-opacity="0.18"/>
+        <rect x="29" y="22" width="16" height="24" rx="3" fill="#8FEBCB" fill-opacity="0.5"/><rect x="24" y="24" width="16" height="24" rx="3" fill="#8FEBCB"/>
+        <text x="66" y="31" font-weight="700" fill="#E9E6DF">Carousels</text>
+        <text x="66" y="50" font-size="12" fill="#8C8E9B">copy + slides in your fonts</text>
+      </g>
+      <g transform="translate(0 252)">
+        <rect width="290" height="68" rx="14" fill="url(#card)" stroke="#FFFFFF" stroke-opacity="0.1"/>
+        <rect x="16" y="16" width="36" height="36" rx="10" fill="#4C8DFF" fill-opacity="0.18"/>
+        <text x="34" y="40" text-anchor="middle" font-family="'JetBrains Mono', Menlo, monospace" font-size="14" font-weight="700" fill="#A9C6FF">{ }</text>
+        <text x="66" y="31" font-weight="700" fill="#E9E6DF">Your own prompts</text>
+        <text x="66" y="50" font-size="12" fill="#8C8E9B">brandInstructions(kit)</text>
+      </g>
+    </g>
+
+    <text x="640" y="462" text-anchor="middle" font-size="14" fill="#6F7180">Works with any Vercel AI SDK model — Anthropic, OpenAI, Google, open-source, or the AI Gateway</text>
+  </g>
+</svg>
