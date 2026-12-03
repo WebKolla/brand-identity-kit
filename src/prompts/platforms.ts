@@ -39,6 +39,20 @@ export const PLATFORM_RULES: Record<Platform, string> = {
 - Casual language and emoji
 - 3-5 niche hashtags (mix broad and specific)
 - CTA: follow, comment, duet, stitch`,
+
+  threads: `Threads:
+- Conversational, real-time, reply-friendly
+- 500 characters maximum
+- Open with a relatable observation, question, or hot take
+- Minimal or no hashtags (0-1 topic tag max)
+- Short, natural sentences that invite replies`,
+
+  bluesky: `Bluesky:
+- Concise, community-oriented, authentic
+- 300 graphemes/characters maximum
+- Direct, personality-forward framing without corporate jargon
+- 0-2 relevant hashtags, naturally placed
+- Encourage discussion or sharing`,
 };
 
 /** Hard character limits used to validate generated copy. */
@@ -48,6 +62,8 @@ export const PLATFORM_CHAR_LIMITS: Record<Platform, number> = {
   x: 280,
   facebook: 63206,
   tiktok: 2200,
+  threads: 500,
+  bluesky: 300,
 };
 
 export type ImageFormat = "square" | "portrait" | "landscape" | "story";
@@ -66,6 +82,8 @@ export const DEFAULT_POST_FORMAT: Record<Platform, ImageFormat> = {
   x: "landscape",
   facebook: "landscape",
   tiktok: "story",
+  threads: "portrait",
+  bluesky: "landscape",
 };
 
 export const DEFAULT_CAROUSEL_FORMAT: Record<Platform, ImageFormat> = {
@@ -74,4 +92,6 @@ export const DEFAULT_CAROUSEL_FORMAT: Record<Platform, ImageFormat> = {
   x: "square",
   facebook: "square",
   tiktok: "story",
+  threads: "portrait",
+  bluesky: "square",
 };

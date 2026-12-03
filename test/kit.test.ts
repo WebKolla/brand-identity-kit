@@ -87,6 +87,9 @@ describe("normalizePlatform", () => {
     expect(normalizePlatform("Twitter")).toBe("x");
     expect(normalizePlatform("xcom")).toBe("x");
     expect(normalizePlatform(" LinkedIn ")).toBe("linkedin");
+    expect(normalizePlatform("threads.net")).toBe("threads");
+    expect(normalizePlatform("bsky")).toBe("bluesky");
+    expect(normalizePlatform("bsky.app")).toBe("bluesky");
     expect(() => normalizePlatform("myspace")).toThrow(/Unsupported platform/);
   });
 });
